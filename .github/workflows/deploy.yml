@@ -1,0 +1,58 @@
+# Build the site and upload it to netcup web hosting over SFTP.
+#
+# Runs on every push to main, and by hand from the Actions tab
+# (Actions → Deploy to netcup → Run workflow) for any branch.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   NETCUP_SFTP_HOST      the host shown under Webhosting Access in netcup's panel
+#   NETCUP_SFTP_USER      the main FTP/SSH user (additional FTP users have no SFTP)
+#   NETCUP_SFTP_PASSWORD  its password
+#   NETCUP_SFTP_PATH      the domain's own folder, e.g. /new.bens-planet.com
+# Repository variables:
+#   SITE_URL   https://new.bens-planet.com while previewing, then https://bens-planet.com
+#   NOINDEX    true while previewing, false (or unset) for the live site
+name: Deploy to netcup
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          NOINDEX: ${{ vars.NOINDEX }}
+
+      - name: Upload over SFTP
+        env:
+          HOST: ${{ secrets.NETCUP_SFTP_HOST }}
+          USER: ${{ secrets.NETCUP_SFTP_USER }}
+          PASS: ${{ secrets.NETCUP_SFTP_PASSWORD }}
+          TARGET: ${{ secrets.NETCUP_SFTP_PATH }}
+        run: |
+          # Never mirror into the web root: --delete would wipe every other site on the account.
+          test -n "$TARGET" && test "$TARGET" != "/" || { echo "NETCUP_SFTP_PATH must be the domain's own folder"; exit 1; }
+          sudo apt-get install -y -qq lftp
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            mirror --reverse --delete --verbose --exclude-glob .well-known/ dist/ $TARGET;
+            quit"

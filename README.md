@@ -35,6 +35,25 @@ public/
 scripts/build-htaccess.mjs turns _redirects into dist/.htaccess
 ```
 
+## Deploying (netcup)
+
+`.github/workflows/deploy.yml` builds the site and uploads `dist/` to netcup
+web hosting over SFTP (lftp) on every push to `main`, and on demand from the
+Actions tab. Its header lists the secrets and variables it needs.
+
+1. In netcup's CustomerControlPanel/WCP, point the domain (or a preview subdomain
+   such as `new.bens-planet.com`) at its own folder, e.g. `/new.bens-planet.com`,
+   and turn on Let's Encrypt SSL for it.
+2. In GitHub → Settings → Secrets and variables → Actions, add the secrets
+   `NETCUP_SFTP_HOST`, `NETCUP_SFTP_USER`, `NETCUP_SFTP_PASSWORD`, `NETCUP_SFTP_PATH`
+   and the variables `SITE_URL` and `NOINDEX` (`true` while previewing).
+3. Merge to `main` (or run the workflow by hand) and check the preview.
+4. For launch: set `SITE_URL=https://bens-planet.com`, remove `NOINDEX`, change
+   `NETCUP_SFTP_PATH` to the live domain's folder (or repoint the domain), run again.
+
+The build writes `dist/.htaccess` from `public/_redirects` (https, 404 page,
+redirects). Edit only `public/_redirects`.
+
 ## Writing a post
 
 Copy `src/content/posts/_template.md` to `src/content/posts/<slug>.md`. The file

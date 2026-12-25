@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(href);
+---
+<header class:list={['site-header', { 'site-header--overlay': overlay }]}>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+    <p class="tagline">{site.tagline}</p>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: relative; z-index: 10; border-bottom: 1px solid var(--rule); background: var(--void); }
+  .site-header--overlay { position: absolute; inset: 0 0 auto 0; background: transparent; border-bottom-color: transparent; }
+  .site-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 4.75rem; }
+  .brand { font-size: 1.35rem; color: var(--star); text-decoration: none; white-space: nowrap; }
+  .brand:hover { color: var(--star); }
+  .tagline { font-family: var(--font-display); font-size: var(--step--1); color: var(--haze); padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+  nav { margin-left: auto; }
+  ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  nav a { font-family: var(--font-display); font-weight: 500; color: var(--haze); text-decoration: none; }
+  nav a:hover { color: var(--star); }
+  nav a[aria-current='page'] { color: var(--nebula); font-weight: 700; }
+  @media (max-width: 720px) {
+    .tagline { display: none; }
+    ul { gap: 1.1rem; }
+  }
+</style>

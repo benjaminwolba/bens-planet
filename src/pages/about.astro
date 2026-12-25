@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Content from the About page on the WordPress site.
+const research = [
+  { label: 'random resistor networks & percolation' },
+  { label: 'the domain wall conductivity in ferroelectrics', href: 'https://onlinelibrary.wiley.com/doi/am-pdf/10.1002/aelm.201700242' },
+  { label: 'the phase diagram of chiral magnets within mean-field theory' },
+  { label: 'the chaotic behavior of spin-torque oscillators' },
+  { label: 'a high-energy approximation to the magnon band structure of a skyrmion crystal lattice' },
+];
+const events = [
+  { date: 'December 2020', name: 'Winter School on Strongly Correlated Quantum Matter', href: 'https://www.pks.mpg.de/scqm20/' },
+  { date: 'September 2019', name: 'Skyrmionics Workshop for Young Researchers', href: 'https://www.spice.uni-mainz.de/skyrmionics-2019-home/' },
+  { date: 'June 2019', name: 'Sol-SkyMag 2019 International Conference on Magnetism & Spintronics', href: 'http://www.solskymag.es/' },
+  { date: 'May 2019', name: 'ICTP Summer School. Advances in Condensed Matter Physics: New Trends and Materials in Quantum Technologies', href: 'http://acmp2019.las.uz/' },
+  { date: 'March 2018', name: 'DPG Spring Meeting 2018', href: 'https://berlin18.dpg-tagungen.de/' },
+];
+const resources = [
+  { href: 'https://distill.pub/2017/research-debt/', label: 'Research debt', text: 'Research debt is the accumulation of missing interpretive labor.' },
+  { href: 'http://jakobschwichtenberg.com/curse-of-knowledge/', label: 'The curse of knowledge', text: 'The curse of knowledge and how to avoid it.' },
+  { href: 'https://tensornetwork.org/', label: 'tensornetwork.org', text: 'An open-source review article focused on tensor networks.' },
+  { href: 'https://topocondmat.org/', label: 'topocondmat.org', text: 'An excellent open-source course on topology in condensed matter physics.' },
+];
+---
+<Base title="About" description="Benjamin Wolba shares what he learns about physics and beyond, from his own research and the literature.">
+  <section class="about-hero">
+    <div class="wrap">
+      <h1 class="page-title">About</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap about">
+      <div class="prose">
+        <p class="intro">Once you know, it will be hard to remember what it was like not to know. This is known as the <a href="http://jakobschwichtenberg.com/curse-of-knowledge/">Curse of Knowledge</a>. But there is a solution: share what you know once you know!</p>
+        <p>I am <a href={site.author.url}>Benjamin</a>, and on this blog I share what I learn about physics and beyond, both from my own research and from the literature. Research has led me to explore</p>
+        <ul>
+          {research.map((r) => <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>)}
+        </ul>
+        <p>You'll find an overview of my research articles on <a href={site.author.scholar}>Google Scholar</a>.</p>
+
+        <h2>Conferences & workshops</h2>
+        <ol class="events">
+          {events.map((e) => (
+            <li><span class="accent muted">{e.date}</span><a href={e.href}>{e.name}</a></li>
+          ))}
+        </ol>
+
+        <h2>Resources</h2>
+        <ul class="resources">
+          {resources.map((r) => <li><a href={r.href}>{r.label}</a>: {r.text}</li>)}
+        </ul>
+      </div>
+      <img class="portrait" src="/visuals/blue-planet.jpg" alt="An illustration of a deep-blue planet with swirling clouds" width="914" height="914" loading="lazy" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-hero {
+    padding: clamp(5rem, 12vw, 9rem) 0 clamp(2rem, 5vw, 3rem);
+    background: linear-gradient(180deg, rgb(7 10 20 / 0.2), var(--void)), url(/visuals/milky-way-teal.jpg) center / cover;
+  }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .intro { font-size: var(--step-1); line-height: 1.55; }
+  .events { list-style: none; padding: 0; }
+  .events li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.25rem 1.25rem; }
+  .events span { font-size: var(--step--1); padding-top: 0.25rem; }
+  .portrait { width: 100%; height: auto; mix-blend-mode: screen; position: sticky; top: 2rem; }
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; }
+    .portrait { display: none; }
+    .events li { grid-template-columns: 1fr; }
+  }
+</style>

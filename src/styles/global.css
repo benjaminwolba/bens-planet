@@ -1,0 +1,147 @@
+/*
+ * Ben's Planet design tokens.
+ * Deep-space ground taken from the visuals in /public/visuals, one cool accent
+ * ("nebula" cyan) for links and the one important thing on a screen.
+ * Space Grotesk for headlines, dates and nav; Source Serif 4 for reading;
+ * JetBrains Mono for code. KaTeX renders math in its own Computer Modern faces.
+ */
+:root {
+  --void: #070a14;
+  --space: #0c1222;
+  --space-raised: #131b31;
+  --rule: #24304d;
+  --haze: #9aa6c2;
+  --star: #eef1f8;
+  --nebula: #6fd3ff;
+  --violet: #a99cff;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.35rem;
+  --step-2: clamp(1.55rem, 2.4vw, 1.95rem);
+  --step-3: clamp(2.1rem, 4.2vw, 3.1rem);
+  --step-hero: clamp(2.8rem, 7vw, 6.25rem);
+
+  --wrap: 72rem;
+  --read: 44rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--star);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video, iframe { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { color: var(--nebula); }
+
+:focus-visible { outline: 3px solid var(--nebula); outline-offset: 3px; }
+::selection { background: var(--nebula); color: var(--void); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--nebula); color: var(--void);
+  padding: 0.6rem 1rem; font-family: var(--font-display); font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Layout ----------------------------------------------------------------- */
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3rem); max-width: var(--read); }
+.section-head p { color: var(--haze); }
+
+.accent { font-family: var(--font-display); font-feature-settings: 'tnum' 1; }
+.muted { color: var(--haze); }
+
+.page-title { font-size: var(--step-hero); line-height: 0.95; }
+
+/* Buttons and links ------------------------------------------------------ */
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 3rem;
+  padding: 0.7rem 1.35rem; border-radius: 999px;
+  background: var(--nebula); color: var(--void); border: 2px solid var(--nebula);
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.2;
+  text-decoration: none;
+}
+.btn:hover { background: var(--star); border-color: var(--star); color: var(--void); }
+.btn--ghost { background: transparent; color: var(--star); border-color: var(--star); }
+.btn--ghost:hover { background: var(--star); color: var(--void); }
+
+.text-link { font-family: var(--font-display); font-weight: 700; color: var(--nebula); text-decoration: none; }
+.text-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.tags li {
+  font-family: var(--font-display); font-size: 0.8rem; line-height: 1;
+  padding: 0.35rem 0.65rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--haze);
+}
+
+/* Long-form text --------------------------------------------------------- */
+
+.prose { max-width: var(--read); }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { font-size: var(--step-2); margin-top: 2.2em; }
+.prose h3 { font-size: var(--step-1); margin-top: 1.8em; }
+.prose a { color: var(--nebula); text-decoration: none; font-weight: 600; }
+.prose a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.prose strong { font-weight: 700; }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--haze); }
+.prose img { width: 100%; height: auto; }
+.prose figure { margin-inline: 0; }
+.prose figcaption { margin-top: 0.6rem; color: var(--haze); font-size: var(--step--1); }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 2px solid var(--violet); color: var(--haze); }
+.prose hr { border: 0; border-top: 1px solid var(--rule); }
+.prose code { font-family: var(--font-mono); font-size: 0.85em; }
+.prose pre { padding: 1rem 1.25rem; overflow-x: auto; background: var(--space-raised); border-radius: 0.5rem; }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--step--1); display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+
+/* Math: display equations scroll sideways on narrow screens instead of overflowing. */
+.prose .katex { font-size: 1.08em; }
+.prose .katex-display { margin: 1.5em 0; padding: 0.25em 0; overflow-x: auto; overflow-y: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

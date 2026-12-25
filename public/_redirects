@@ -1,0 +1,11 @@
+# Redirects for Cloudflare Pages / Netlify. One rule per line:
+#   <from>  <to>  <status>
+# 301 = permanent, 302 = temporary (use 302 if the target will change).
+# This file is the single source: the build turns it into dist/.htaccess for
+# Apache hosts (scripts/build-htaccess.mjs).
+
+# Old WordPress feed and archive URLs
+/feed/          /rss.xml   301
+/category/*     /posts/    301
+/tag/*          /posts/    301
+/author/*       /about/    301

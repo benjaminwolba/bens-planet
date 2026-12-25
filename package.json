@@ -1,0 +1,23 @@
+{
+  "name": "bens-planet",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/build-htaccess.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "astro": "7.4.14",
+    "katex": "0.16.47",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0"
+  }
+}

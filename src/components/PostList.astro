@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p class="muted">No posts yet. Add a Markdown file to <code>src/content/posts/</code>.</p>
+) : (
+  <ol class="posts">
+    {posts.map((post) => (
+      <li class="post">
+        <time class="post__date accent muted" datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <div class="post__text">
+          <h3><a href={`/${post.id}/`}>{post.data.title}</a>{post.data.draft && <span class="draft"> (draft)</span>}</h3>
+          <p class="muted">{post.data.description}</p>
+          {post.data.tags.length > 0 && <ul class="tags">{post.data.tags.map((t) => <li>{t}</li>)}</ul>}
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .post { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
+  .post__date { font-size: var(--step--1); padding-top: 0.4rem; }
+  .post__text { display: grid; gap: 0.7rem; max-width: var(--read); }
+  .post h3 { font-size: var(--step-2); }
+  .post h3 a { text-decoration: none; }
+  .draft { font-size: var(--step--1); color: var(--nebula); }
+  @media (max-width: 640px) { .post { grid-template-columns: 1fr; } }
+</style>

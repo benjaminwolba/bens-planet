@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+---
+<section class="hero" style={`--hero-image: url(${site.hero.image})`}>
+  <div class="wrap hero__inner">
+    <h1>
+      {site.hero.headline.map((line) => <span>{line}</span>)}
+    </h1>
+    <p class="lede">{site.hero.lede}</p>
+    <p class="actions">
+      <a class="btn" href="/posts/">Read the posts</a>
+      <a class="btn btn--ghost" href="/about/">About</a>
+    </p>
+  </div>
+  <img class="planet" src="/visuals/blue-planet.jpg" alt="" width="914" height="914" />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: min(46rem, 92vh);
+    display: flex;
+    align-items: flex-end;
+    padding: 9rem 0 clamp(3.5rem, 8vw, 6rem);
+    background:
+      linear-gradient(180deg, rgb(7 10 20 / 0.55) 0%, rgb(7 10 20 / 0.2) 40%, var(--void) 100%),
+      var(--hero-image) center / cover no-repeat,
+      var(--void);
+  }
+  .hero__inner { position: relative; z-index: 1; display: grid; gap: 1.75rem; }
+  h1 { font-size: var(--step-hero); line-height: 0.98; letter-spacing: -0.03em; }
+  h1 span { display: block; }
+  h1 span:last-child { color: var(--nebula); }
+  .lede { max-width: 38rem; font-size: var(--step-1); line-height: 1.55; color: var(--star); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  /* The planet sits off to the right, screened so its black backdrop disappears into the sky. */
+  .planet {
+    position: absolute;
+    right: max(-14rem, -18vw);
+    top: 50%;
+    width: clamp(22rem, 48vw, 44rem);
+    height: auto;
+    transform: translateY(-50%);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    animation: drift 1.6s ease-out both;
+  }
+  @keyframes drift {
+    from { opacity: 0; transform: translate(3rem, -50%); }
+    to { opacity: 0.9; transform: translate(0, -50%); }
+  }
+  @media (max-width: 760px) {
+    .planet { opacity: 0.45; right: -40vw; animation: none; }
+  }
+</style>

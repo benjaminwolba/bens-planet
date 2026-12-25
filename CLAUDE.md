@@ -10,7 +10,7 @@ Static Astro blog, set up like `~/development/edth-website`. Content is Markdown
 
 ## Workflow
 
-Never commit to `main` directly. Branch as `post/<slug>` or `fix/<topic>`, run
+Never commit to `master` directly. Branch as `post/<slug>` or `fix/<topic>`, run
 `npm run build`, open a PR.
 
 ## Posts

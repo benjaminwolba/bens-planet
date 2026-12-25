@@ -1,21 +1,21 @@
 # Build the site and upload it to netcup web hosting over SFTP.
 #
-# Runs on every push to main, and by hand from the Actions tab
+# Runs on every push to master, and by hand from the Actions tab
 # (Actions → Deploy to netcup → Run workflow) for any branch.
 #
 # Repository secrets (Settings → Secrets and variables → Actions):
 #   NETCUP_SFTP_HOST      the host shown under Webhosting Access in netcup's panel
 #   NETCUP_SFTP_USER      the main FTP/SSH user (additional FTP users have no SFTP)
 #   NETCUP_SFTP_PASSWORD  its password
-#   NETCUP_SFTP_PATH      the domain's own folder, e.g. /new.bens-planet.com
+#   NETCUP_SFTP_PATH      the domain's own folder, e.g. /bens-planet.com-astro
 # Repository variables:
-#   SITE_URL   https://new.bens-planet.com while previewing, then https://bens-planet.com
-#   NOINDEX    true while previewing, false (or unset) for the live site
+#   SITE_URL   optional; defaults to https://bens-planet.com (astro.config.mjs)
+#   NOINDEX    optional; true keeps a build out of search engines
 name: Deploy to netcup
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 concurrency:

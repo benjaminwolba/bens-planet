@@ -38,18 +38,19 @@ scripts/build-htaccess.mjs turns _redirects into dist/.htaccess
 ## Deploying (netcup)
 
 `.github/workflows/deploy.yml` builds the site and uploads `dist/` to netcup
-web hosting over SFTP (lftp) on every push to `main`, and on demand from the
-Actions tab. Its header lists the secrets and variables it needs.
+web hosting over SFTP (lftp) on every push to `master`, and on demand from the
+Actions tab. Its header lists the secrets it needs. The site URL defaults to
+https://bens-planet.com, so no variables are needed for the live site.
 
-1. In netcup's CustomerControlPanel/WCP, point the domain (or a preview subdomain
-   such as `new.bens-planet.com`) at its own folder, e.g. `/new.bens-planet.com`,
-   and turn on Let's Encrypt SSL for it.
+1. In netcup's WCP, create an empty folder for the site, e.g. `/bens-planet.com-astro`.
+   Never use the WordPress folder: the upload deletes anything not in the build.
 2. In GitHub → Settings → Secrets and variables → Actions, add the secrets
-   `NETCUP_SFTP_HOST`, `NETCUP_SFTP_USER`, `NETCUP_SFTP_PASSWORD`, `NETCUP_SFTP_PATH`
-   and the variables `SITE_URL` and `NOINDEX` (`true` while previewing).
-3. Merge to `main` (or run the workflow by hand) and check the preview.
-4. For launch: set `SITE_URL=https://bens-planet.com`, remove `NOINDEX`, change
-   `NETCUP_SFTP_PATH` to the live domain's folder (or repoint the domain), run again.
+   `NETCUP_SFTP_HOST`, `NETCUP_SFTP_USER`, `NETCUP_SFTP_PASSWORD` and
+   `NETCUP_SFTP_PATH` (that folder).
+3. Merge to `master`; the workflow uploads the site into the folder.
+4. In the WCP, change the document root of bens-planet.com (and www) to that folder
+   and make sure Let's Encrypt SSL is on. The old WordPress folder stays untouched
+   as a fallback: switch the document root back to undo.
 
 The build writes `dist/.htaccess` from `public/_redirects` (https, 404 page,
 redirects). Edit only `public/_redirects`.
